@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="id">
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js"></script>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login 3D Animation</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      /* Background Animasi */
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #00c6ff);
+        background-size: 400% 400%;
+        animation: gradientBG 10s ease infinite;
+      }
+
+      @keyframes gradientBG {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* Container */
+      .container {
+        perspective: 1000px;
+      }
+
+      .card {
+        width: 350px;
+        height: 420px;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: 1s;
+      }
+
+      .card.flip {
+        transform: rotateY(180deg);
+      }
+
+      .form {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        backface-visibility: hidden;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      }
+
+      .form h2 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .form input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: none;
+        border-bottom: 2px solid #2c5364;
+        outline: none;
+      }
+
+      .form button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 15px;
+        background: #2c5364;
+        color: white;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .form button:hover {
+        background: #203a43;
+      }
+
+      .form p {
+        text-align: center;
+        margin-top: 15px;
+        cursor: pointer;
+        color: #2c5364;
+      }
+
+      .register {
+        transform: rotateY(180deg);
+      }
+
+      .message {
+        text-align: center;
+        margin-top: 10px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="card" id="card">
+        <!-- LOGIN -->
+        <div class="form login">
+          <h2>Login</h2>
+          <input type="text" id="loginUser" placeholder="Username" />
+          <input type="password" id="loginPass" placeholder="Password" />
+          <button onclick="login()">Masuk</button>
+          <div class="message" id="loginMsg"></div>
+          <p onclick="flip()">Belum punya akun? Daftar</p>
+        </div>
+
+        <!-- REGISTER -->
+        <div class="form register">
+          <h2>Registrasi</h2>
+          <input type="text" id="regUser" placeholder="Username" />
+          <input type="password" id="regPass" placeholder="Password" />
+          <button onclick="register()">Daftar</button>
+          <div class="message" id="regMsg"></div>
+          <p onclick="flip()">Sudah punya akun? Login</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let savedUser = "";
+      let savedPass = "";
+
+      function flip() {
+        document.getElementById("card").classList.toggle("flip");
+      }
+
+      function register() {
+        let user = document.getElementById("regUser").value;
+        let pass = document.getElementById("regPass").value;
+
+        if (user !== "" && pass !== "") {
+          savedUser = user;
+          savedPass = pass;
+          document.getElementById("regMsg").innerHTML =
+            "Registrasi Berhasil (true)";
+          document.getElementById("regMsg").style.color = "green";
+        } else {
+          document.getElementById("regMsg").innerHTML =
+            "Registrasi Gagal (false)";
+          document.getElementById("regMsg").style.color = "red";
+        }
+      }
+
+      function login() {
+        let user = document.getElementById("loginUser").value;
+        let pass = document.getElementById("loginPass").value;
+
+        if (user === savedUser && pass === savedPass) {
+          document.getElementById("loginMsg").innerHTML =
+            "Login Berhasil (true)";
+          document.getElementById("loginMsg").style.color = "green";
+
+          setTimeout(() => {
+            window.location.href =
+              "https://sites.google.com/view/www-beatingbransz-co-com?usp=sharing";
+          }, 1500);
+        } else {
+          document.getElementById("loginMsg").innerHTML = "Login Gagal (false)";
+          document.getElementById("loginMsg").style.color = "red";
+        }
+      }
+    </script>
+  </body>
+</html>
